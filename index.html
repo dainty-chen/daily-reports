@@ -86,7 +86,7 @@
 <div class="app">
   <header class="top">
     <div class="brand">📊 每日日报<span class="dot">看板</span></div>
-    <div class="tabs" role="tablist"><button class="tab" data-tab="ai" role="tab">AI 日报<span class="cnt">111</span></button><button class="tab" data-tab="fin" role="tab">财经日报<span class="cnt">111</span></button></div>
+    <div class="tabs" role="tablist"><button class="tab" data-tab="ai" role="tab">AI 日报<span class="cnt">112</span></button><button class="tab" data-tab="fin" role="tab">财经日报<span class="cnt">112</span></button></div>
     <div class="meta" id="meta"></div>
   </header>
   <div class="body">
@@ -95,6 +95,101 @@
   </div>
 </div>
 
+<script type="text/html" class="rpt" data-tab="ai" data-date="2026-12-13"><!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 行业新闻日报 · 2026-12-13</title>
+<style>
+  /* 白背景 + 虎嗅式中文黑体 + 英文衬线(FT感) + 克制点缀 */
+  :root {
+    --bg: #FFFFFF; --text: #232320; --muted: #6A6E68; --faint: #9AA09A;
+    --hair: #E7E6E2; --rule: #232320; --accent: #1C7A4C; --link: #2266B3;
+    /* 标题: 英文优先衬线(Georgia)好看, 中文回退黑体(虎嗅式) */
+    --title: Georgia, "Times New Roman", "PingFang SC", "Microsoft YaHei",
+             "Hiragino Sans GB", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1A1A18; --text: #ECEBE6; --muted: #A5A29B; --faint: #7C7A73;
+      --hair: #2E2D29; --rule: #C8C6BF; --accent: #6FC291; --link: #7FB0E6;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    line-height: 1.75; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 690px; margin: 0 auto; padding: 0 24px 72px; }
+
+  /* 报头 */
+  .masthead { text-align: center; border-top: 2px solid var(--rule);
+    padding: 26px 0 20px; margin-bottom: 4px; border-bottom: 1px solid var(--hair); }
+  .kicker { font-size: 11.5px; letter-spacing: .32em; color: var(--accent); font-weight: 700; }
+  .masthead h1 { font-family: var(--title); margin: 12px 0 10px;
+    font-size: 34px; font-weight: 700; letter-spacing: .01em; line-height: 1.2; }
+  .masthead .date { font-size: 13.5px; color: var(--muted); letter-spacing: .04em; }
+  .gen { font-size: 11px; color: var(--faint); margin-top: 3px; }
+  .editor-note { font-size: 15.5px; color: var(--muted); text-align: center;
+    max-width: 580px; margin: 22px auto 4px; line-height: 1.75; }
+
+  /* 栏目 */
+  .domain { margin-top: 44px; }
+  .dom-head { display: flex; align-items: baseline; gap: 9px;
+    padding-bottom: 8px; border-bottom: 2px solid var(--rule); margin-bottom: 4px; }
+  .dom-head .emoji { font-size: 17px; }
+  .dom-head h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
+  .dom-head .count { margin-left: auto; font-size: 12px; color: var(--faint);
+    font-variant-numeric: tabular-nums; }
+  .top .dom-head { border-bottom-color: var(--accent); }
+  .top .dom-head h2 { color: var(--accent); }
+
+  /* 单条 */
+  .story { padding: 19px 0; border-bottom: 1px solid var(--hair); }
+  .story:last-child { border-bottom: none; }
+  .story-title { font-family: var(--title); margin: 0 0 8px;
+    font-size: 19px; font-weight: 700; line-height: 1.4; }
+  .story-title a { color: var(--text); text-decoration: none;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-size: 0 1.5px; background-repeat: no-repeat;
+    background-position: 0 100%; transition: background-size .2s; }
+  .story-title a:hover { background-size: 100% 1.5px; color: var(--accent); }
+  .summary { margin: 0 0 9px; font-size: 15px; color: var(--text); }
+  .why, .inds { margin: 6px 0; font-size: 13.5px; color: var(--muted); }
+  .why { color: var(--text); }
+  .lbl { display: inline-block; font-size: 11px; letter-spacing: .06em;
+    color: var(--accent); font-weight: 700; margin-right: 9px; vertical-align: 1px; }
+  .foot { display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-top: 11px; flex-wrap: wrap; }
+  .att { display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12.5px; color: var(--muted); }
+  .att .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .src { font-size: 12.5px; color: var(--link); text-decoration: none; }
+  .src:hover { text-decoration: underline; }
+  .empty { color: var(--faint); font-size: 13.5px; padding: 16px 0; }
+
+  footer { margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--hair);
+    text-align: center; color: var(--faint); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="kicker">每日 AI 行业简报</div>
+    <h1>AI 行业新闻日报</h1>
+    <div class="date">2026-12-13</div>
+    <div class="gen">生成于 2026-12-13T23:59:00+08:00（周末休市版，窗口为12/13全天，含12/12美西下午条目）</div>
+  </header>
+  <p class="editor-note">【12/13 周日休市版】10条：OpenAI 12篇数学预印本（含MIT部分机器核验但未经同行评审）、收入放缓、前安全员工游说立法、谷歌/Mercor、俄罗斯方块防御研究、227位密码学家联署、Anthropic安全调查、OECD 6%、初级岗位损失、国产模型昇腾适配。12/13美西时段条目归入12/14盘中稿。</p>
+  <section class="domain top"><div class="dom-head"><span class="emoji">🔥</span><h2>今日重大新闻</h2><span class="count">5</span></div><article class="story"><h3 class="story-title"><a href="https://finance.sina.com.cn/roll/2026-12-13/doc-inkcxsrv3889557.shtml" target="_blank" rel="noopener">OpenAI 发布12篇数学预印本，宣称证明黎曼、abc 与 Schanuel 猜想</a></h3><p class="summary">新浪科技/量子位/The Verge 12/13 07:18–11:52：OpenAI 在 GitHub 发布12篇由一个未公开内部模型生成的数学手稿，声称给出扩展黎曼猜想、abc 猜想与 Schanuel 猜想的证明（后者可推出 e 与 π 代数独立）。MIT 的 Andrew Sutherland 做了机器检查：形式化部分通过，但无法确认 Lean 表述与手稿主张完全一致；10月一批3篇曾因符号错误撤回。</p><p class="why"><span class="lbl">为什么重要</span>迄今规模最大的AI数学成果主张，但未经同行评审，且机器验证与「证明主张」之间存在语义鸿沟。</p><p class="inds"><span class="lbl">影响行业</span>AI科研 · 数学</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://finance.sina.com.cn/roll/2026-12-13/doc-inkcxsrv3889557.shtml" target="_blank" rel="noopener">新浪科技 / The Verge ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/" target="_blank" rel="noopener">OpenAI 收入增速大幅放缓：企业销售低于目标42%</a></h3><p class="summary">TechCrunch 12/13 01:27（援引WSJ）：OpenAI 企业销售比目标低42%，企业收入环比增约1%、消费者增6%，年化收入约500亿美元。</p><p class="why"><span class="lbl">为什么重要</span>增长叙事现在高度依赖 GPT-6.3；第三方报道，公司未确认。</p><p class="inds"><span class="lbl">影响行业</span>AI商业 · 资本市场</p><div class="foot"><span class="att"><span class="dot" style="background:#0F5499"></span>值得企业关注</span><a class="src" href="https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/" target="_blank" rel="noopener">TechCrunch / WSJ ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://36kr.com/p/4110345211397635" target="_blank" rel="noopener">227位密码学家联署要求 OpenAI/Anthropic 放开密码学研究限制</a></h3><p class="summary">36氪/IT之家 12/13：包括 AES 共同设计者在内的227位专家联署，认为禁止AI密码分析反而帮助攻击者，呼吁两家公司放宽限制。</p><p class="why"><span class="lbl">为什么重要</span>AI安全政策与基础研究自由发生冲突。第三方核验的公开信。</p><p class="inds"><span class="lbl">影响行业</span>密码学 · 安全 · 政策</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://36kr.com/p/4110345211397635" target="_blank" rel="noopener">36氪 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/" target="_blank" rel="noopener">OpenAI/Anthropic 前安全员工转向立法者，支持加州 SB 27</a></h3><p class="summary">TechCrunch 12/13 02:00：Gavin Weinberg 与 Jasmine Wang 加入 Encode，支持加州 SB 27（算力上限、权重变更后等待期），意在约束前雇主。</p><p class="why"><span class="lbl">为什么重要</span>内部人士推动具约束力的模型节奏规则。第三方报道。</p><p class="inds"><span class="lbl">影响行业</span>政策 · AI安全</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/" target="_blank" rel="noopener">TechCrunch ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.ithome.com/1/041/108.htm" target="_blank" rel="noopener">DeepSeek、Kimi、MiniMax 完成华为昇腾适配</a></h3><p class="summary">IT之家 12/13：三家国产模型在昇腾超节点上完成训练/推理适配。</p><p class="why"><span class="lbl">为什么重要</span>「国产芯片+国产模型」栈继续推进；厂商公告。</p><p class="inds"><span class="lbl">影响行业</span>芯片 · AI基础设施</p><div class="foot"><span class="att"><span class="dot" style="background:#0F5499"></span>值得企业关注</span><a class="src" href="https://www.ithome.com/1/041/108.htm" target="_blank" rel="noopener">IT之家 ↗</a></div></article></section>
+  <section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">2</span></div><article class="story"><h3 class="story-title"><a href="https://finance.sina.com.cn/roll/2026-12-13/doc-inkcxsrv3889557.shtml" target="_blank" rel="noopener">OpenAI 发布12篇数学预印本，宣称证明黎曼、abc 与 Schanuel 猜想</a></h3><p class="summary">新浪科技/量子位/The Verge 12/13 07:18–11:52：OpenAI 在 GitHub 发布12篇由一个未公开内部模型生成的数学手稿，声称给出扩展黎曼猜想、abc 猜想与 Schanuel 猜想的证明（后者可推出 e 与 π 代数独立）。MIT 的 Andrew Sutherland 做了机器检查：形式化部分通过，但无法确认 Lean 表述与手稿主张完全一致；10月一批3篇曾因符号错误撤回。</p><p class="why"><span class="lbl">为什么重要</span>迄今规模最大的AI数学成果主张，但未经同行评审，且机器验证与「证明主张」之间存在语义鸿沟。</p><p class="inds"><span class="lbl">影响行业</span>AI科研 · 数学</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://finance.sina.com.cn/roll/2026-12-13/doc-inkcxsrv3889557.shtml" target="_blank" rel="noopener">新浪科技 / The Verge ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/" target="_blank" rel="noopener">OpenAI 收入增速大幅放缓：企业销售低于目标42%</a></h3><p class="summary">TechCrunch 12/13 01:27（援引WSJ）：OpenAI 企业销售比目标低42%，企业收入环比增约1%、消费者增6%，年化收入约500亿美元。</p><p class="why"><span class="lbl">为什么重要</span>增长叙事现在高度依赖 GPT-6.3；第三方报道，公司未确认。</p><p class="inds"><span class="lbl">影响行业</span>AI商业 · 资本市场</p><div class="foot"><span class="att"><span class="dot" style="background:#0F5499"></span>值得企业关注</span><a class="src" href="https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/" target="_blank" rel="noopener">TechCrunch / WSJ ↗</a></div></article></section><section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">1</span></div><article class="story"><h3 class="story-title"><a href="https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games" target="_blank" rel="noopener">研究：俄罗斯方块式干扰可让攻击智能体忘记目标</a></h3><p class="summary">The Verge/TechCrunch 12/13 23:42：研究者发现游戏式干扰物能使攻击型智能体偏离原定目标。</p><p class="why"><span class="lbl">为什么重要</span>为对抗智能体化攻击提供低成本防御思路；第三方研究。</p><p class="inds"><span class="lbl">影响行业</span>网络安全</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games" target="_blank" rel="noopener">The Verge ↗</a></div></article></section><section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">2</span></div><article class="story"><h3 class="story-title"><a href="https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/" target="_blank" rel="noopener">谷歌据报暂停与数据标注公司 Mercor 合作</a></h3><p class="summary">TechCrunch 12/13 04:50 援引 Forbes：因指控美国训练数据流向中国实验室，谷歌据报暂停与 Mercor 的合作；谷歌拒绝置评，Meta 的 Alexandr Wang 公开表态。</p><p class="why"><span class="lbl">为什么重要</span>数据供应链的地缘政治风险开始影响供应商关系；报道为第三方转述。</p><p class="inds"><span class="lbl">影响行业</span>数据标注 · AI</p><div class="foot"><span class="att"><span class="dot" style="background:#0F5499"></span>值得企业关注</span><a class="src" href="https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/" target="_blank" rel="noopener">TechCrunch ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.ithome.com/1/041/091.htm" target="_blank" rel="noopener">报告：AI相关初级岗位流失每年给美国造成约110亿美元损失</a></h3><p class="summary">IT之家 12/13：报告量化初级岗位被AI侵蚀的成本约110亿美元/年。</p><p class="why"><span class="lbl">为什么重要</span>为劳动力政策讨论提供数据点；第三方报告。</p><p class="inds"><span class="lbl">影响行业</span>劳动力 · 经济</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.ithome.com/1/041/091.htm" target="_blank" rel="noopener">IT之家 ↗</a></div></article></section><section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">3</span></div><article class="story"><h3 class="story-title"><a href="https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/" target="_blank" rel="noopener">OpenAI/Anthropic 前安全员工转向立法者，支持加州 SB 27</a></h3><p class="summary">TechCrunch 12/13 02:00：Gavin Weinberg 与 Jasmine Wang 加入 Encode，支持加州 SB 27（算力上限、权重变更后等待期），意在约束前雇主。</p><p class="why"><span class="lbl">为什么重要</span>内部人士推动具约束力的模型节奏规则。第三方报道。</p><p class="inds"><span class="lbl">影响行业</span>政策 · AI安全</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/" target="_blank" rel="noopener">TechCrunch ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://36kr.com/p/4110345211397635" target="_blank" rel="noopener">227位密码学家联署要求 OpenAI/Anthropic 放开密码学研究限制</a></h3><p class="summary">36氪/IT之家 12/13：包括 AES 共同设计者在内的227位专家联署，认为禁止AI密码分析反而帮助攻击者，呼吁两家公司放宽限制。</p><p class="why"><span class="lbl">为什么重要</span>AI安全政策与基础研究自由发生冲突。第三方核验的公开信。</p><p class="inds"><span class="lbl">影响行业</span>密码学 · 安全 · 政策</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://36kr.com/p/4110345211397635" target="_blank" rel="noopener">36氪 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.ithome.com/1/041/275.htm" target="_blank" rel="noopener">Anthropic 调查：用户最希望改进的是AI安全</a></h3><p class="summary">IT之家 12/13 07:19：Anthropic 用户调查显示安全是首要诉求，用户担心丧失独立思考能力。</p><p class="why"><span class="lbl">为什么重要</span>安全正成为用户要求的产品属性；厂商自有调查。</p><p class="inds"><span class="lbl">影响行业</span>AI产品 · 用户研究</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.ithome.com/1/041/275.htm" target="_blank" rel="noopener">IT之家 ↗</a></div></article></section><section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">2</span></div><article class="story"><h3 class="story-title"><a href="https://www.ithome.com/1/041/108.htm" target="_blank" rel="noopener">DeepSeek、Kimi、MiniMax 完成华为昇腾适配</a></h3><p class="summary">IT之家 12/13：三家国产模型在昇腾超节点上完成训练/推理适配。</p><p class="why"><span class="lbl">为什么重要</span>「国产芯片+国产模型」栈继续推进；厂商公告。</p><p class="inds"><span class="lbl">影响行业</span>芯片 · AI基础设施</p><div class="foot"><span class="att"><span class="dot" style="background:#0F5499"></span>值得企业关注</span><a class="src" href="https://www.ithome.com/1/041/108.htm" target="_blank" rel="noopener">IT之家 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.ithome.com/1/041/115.htm" target="_blank" rel="noopener">OECD：仅6%成年人每天在工作中使用生成式AI</a></h3><p class="summary">IT之家 12/13：OECD 报告称全球成年人日常工作中使用 genAI 的比例仅6%。</p><p class="why"><span class="lbl">为什么重要</span>与企业ROI叙事形成反差，采用深度仍浅。第三方报告。</p><p class="inds"><span class="lbl">影响行业</span>职场 · 企业AI</p><div class="foot"><span class="att"><span class="dot" style="background:#0F5499"></span>值得企业关注</span><a class="src" href="https://www.ithome.com/1/041/115.htm" target="_blank" rel="noopener">IT之家 ↗</a></div></article></section>
+  <footer>由 Claude 汇总 · 每条均附原始来源，请以来源为准</footer>
+</div>
+</body>
+</html></script>
 <script type="text/html" class="rpt" data-tab="ai" data-date="2026-12-12"><!doctype html>
 <html lang="zh-CN">
 <head>
@@ -10291,6 +10386,123 @@
   <section class="domain top"><div class="dom-head"><span class="emoji">🔥</span><h2>今日重大新闻</h2><span class="count">1</span></div><article class="story"><h3 class="story-title"><a href="https://www.buildfastwithai.com/blogs/ai-news-today-august-2-2026" target="_blank" rel="noopener">OpenAI Astra 解出十个数学公开难题，公布形式化证明</a></h3><p class="summary">OpenAI 称其未发布的 Astra 内部版解决了十个数学与理论计算机领域的公开难题，并在 GitHub 发布 Lean 形式化证明，成本约 2000 美元；成果含非 sofic 群存在性构造、新的球堆积界等。菲尔兹奖得主 Timothy Gowers 表示愿毫不犹豫推荐其中一份证明投顶级期刊。Astra 本身尚未发布。</p><p class="why"><span class="lbl">为什么重要</span>AI 在困扰人类专家数十年的前沿数学上做出可被形式化验证的真结果，是「AI 做科研」从辅助走向原创的重要一步；但也需注意这挑的是 AI 天然擅长的领域。</p><p class="inds"><span class="lbl">影响行业</span>AI 研究 · 学术/科研 · 理论计算机</p><div class="foot"><span class="att"><span class="dot" style="background:#938a83"></span>了解即可</span><a class="src" href="https://www.buildfastwithai.com/blogs/ai-news-today-august-2-2026" target="_blank" rel="noopener">Build Fast with AI ↗</a></div></article></section>
   <section class="domain"><div class="dom-head"><span class="emoji">🧠</span><h2>AI 基础模型</h2><span class="count">1</span></div><article class="story"><h3 class="story-title"><a href="https://www.buildfastwithai.com/blogs/ai-news-today-august-2-2026" target="_blank" rel="noopener">Astra 的数学突破：AI 原创科研的一步（详见今日重大新闻）</a></h3><p class="summary">Astra 内部版解出十个公开难题并公布 Lean 证明，正被独立核验；分析指出这些题目多处于 AI 天然占优的形式化领域。</p><p class="why"><span class="lbl">为什么重要</span>它把「模型能不能做真科研」的讨论往前推了一大截，也提示前沿模型的价值正从对话转向可验证的知识生产。</p><p class="inds"><span class="lbl">影响行业</span>AI 研究 · 科研</p><div class="foot"><span class="att"><span class="dot" style="background:#938a83"></span>了解即可</span><a class="src" href="https://www.buildfastwithai.com/blogs/ai-news-today-august-2-2026" target="_blank" rel="noopener">Build Fast with AI ↗</a></div></article></section><section class="domain"><div class="dom-head"><span class="emoji">🤖</span><h2>AI Agent</h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">💻</span><h2>AI 软件开发</h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">📣</span><h2>AI 营销 / 运营</h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">🎮</span><h2>AI 游戏</h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">🏥</span><h2>AI 医疗</h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">💰</span><h2>AI 商业投资</h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">⚖️</span><h2>AI 政策监管</h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section>
   <footer>由 Claude 汇总 · 每条均附原始来源，请以来源为准</footer>
+</div>
+</body>
+</html></script>
+<script type="text/html" class="rpt" data-tab="fin" data-date="2026-12-13"><!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>财经日报 · 2026-12-13</title>
+<style>
+  /* 白底 + 虎嗅式中文黑体 + 英文衬线 + 红涨绿跌（中国习惯） */
+  :root {
+    --bg: #FFFFFF; --text: #232320; --muted: #6A6E68; --faint: #9AA09A;
+    --hair: #E7E6E2; --rule: #232320; --accent: #1C4E7A; --link: #2266B3;
+    --up: #C0392B; --down: #1A7A4D;
+    --title: Georgia, "Times New Roman", "PingFang SC", "Microsoft YaHei",
+             "Hiragino Sans GB", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1A1A18; --text: #ECEBE6; --muted: #A5A29B; --faint: #7C7A73;
+      --hair: #2E2D29; --rule: #C8C6BF; --accent: #7FB0E6; --link: #7FB0E6;
+      --up: #F0685A; --down: #4FBF86;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 72px; }
+
+  .masthead { text-align: center; border-top: 2px solid var(--rule);
+    padding: 26px 0 18px; margin-bottom: 4px; border-bottom: 1px solid var(--hair); }
+  .kicker { font-size: 11.5px; letter-spacing: .32em; color: var(--accent); font-weight: 700; }
+  .masthead h1 { font-family: var(--title); margin: 12px 0 8px;
+    font-size: 34px; font-weight: 700; letter-spacing: .01em; }
+  .masthead .date { font-size: 13.5px; color: var(--muted); letter-spacing: .04em; }
+  .gen { font-size: 11px; color: var(--faint); margin-top: 3px; }
+  .editor-note { font-size: 15.5px; color: var(--muted); text-align: center;
+    max-width: 620px; margin: 20px auto 4px; line-height: 1.75; }
+
+  .sec { margin-top: 40px; }
+  .sec-head { display: flex; align-items: baseline; gap: 9px;
+    padding-bottom: 8px; border-bottom: 2px solid var(--rule); margin-bottom: 14px; }
+  .sec-head .emoji { font-size: 17px; }
+  .sec-head h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
+  .empty { color: var(--faint); font-size: 13.5px; padding: 6px 0 2px; }
+
+  /* 行情磁贴 */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px; }
+  .tile { border: 1px solid var(--hair); border-radius: 10px; padding: 11px 13px; }
+  .q-head { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .q-tag { font-size: 10.5px; color: var(--muted); border: 1px solid var(--hair);
+    border-radius: 5px; padding: 0 5px; }
+  .q-name { font-size: 13px; color: var(--muted); }
+  .q-val { font-family: var(--title); font-size: 20px; font-weight: 700;
+    font-variant-numeric: tabular-nums; }
+  .q-chg { font-size: 13.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .q-sub { font-size: 11.5px; color: var(--faint); margin-top: 2px; }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .flat { color: var(--muted); }
+
+  /* 板块 */
+  .sector-row { padding: 12px 0; border-bottom: 1px solid var(--hair); }
+  .sector-row:last-child { border-bottom: none; }
+  .sector-mkt { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .sector-side { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; }
+  .side-label { font-size: 11.5px; font-weight: 700; margin-right: 2px; }
+  .chip { font-size: 12.5px; border: 1px solid var(--hair); border-radius: 999px;
+    padding: 2px 10px; font-variant-numeric: tabular-nums; }
+  .chip b { margin-left: 6px; font-weight: 700; }
+  .chip.up { color: var(--up); }
+  .chip.down { color: var(--down); }
+
+  /* 新股表格 */
+  .table-wrap { overflow-x: auto; }
+  table.ipo { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.ipo th, table.ipo td { text-align: left; padding: 8px 10px;
+    border-bottom: 1px solid var(--hair); vertical-align: top; }
+  table.ipo th { font-size: 12px; color: var(--muted); font-weight: 700;
+    border-bottom: 1.5px solid var(--rule); white-space: nowrap; }
+  .ipo-name { font-weight: 650; }
+  .ipo-note { color: var(--muted); }
+
+  /* 事件卡 */
+  .event { padding: 16px 0; border-bottom: 1px solid var(--hair); }
+  .event:last-child { border-bottom: none; }
+  .ev-title { font-family: var(--title); margin: 0 0 7px; font-size: 17px;
+    font-weight: 700; line-height: 1.4; }
+  .ev-title a { color: var(--text); text-decoration: none; }
+  .ev-title a:hover { color: var(--link); text-decoration: underline; }
+  .ev-sum { margin: 0 0 8px; font-size: 14.5px; }
+  .ev-why { margin: 6px 0; font-size: 13.5px; color: var(--text); }
+  .lbl { display: inline-block; font-size: 11px; letter-spacing: .06em;
+    color: var(--accent); font-weight: 700; margin-right: 9px; }
+  .ev-foot { margin-top: 9px; }
+  .src { font-size: 12.5px; color: var(--link); text-decoration: none; }
+  .src:hover { text-decoration: underline; }
+
+  footer { margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--hair);
+    text-align: center; color: var(--faint); font-size: 12px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="kicker">每日财经简报</div>
+    <h1>财经日报</h1>
+    <div class="date">2026-12-13</div>
+    <div class="gen">生成于 2026-12-13（周末休市版｜补发）。A/HK/美/欧现货股市 12/12–12/13 均休市；所有指数、商品、外汇债券均为最后交易日 2026-12-11 收盘/结算，不编造周末收盘。加密连续交易，以下均为明确标注时点的快照，非收盘价。</div>
+  </header>
+  <p class="editor-note">【12/13 周日休市版】基准仍为12/11收盘（沪指3629.10/-0.65%、恒指22227.41/-0.88%、道指48993.88/-0.31%等）。加密15:00快照：BTC 48,350.34美元（24h +1.66%）、ETH 1,486.05（+1.69%）；CoinMarketCap 15:53报BTC 48,605.52、ETH 1,492.88，不同时点并列。要闻：财政部称将实施更积极财政政策与超长期特别国债；央行重申降准降息与「类平准基金」表述；12/14起深证成指等指数样本调整生效；华为称2026年昇腾出货超100万片；G20峰会12/14–15迈阿密。【口径】周末指数不编造收盘；加密为快照；红涨绿跌。</p>
+  <section class="sec"><div class="sec-head"><span class="emoji">📊</span><h2>大盘概览</h2></div><div class="tiles"><div class="tile"><div class="q-head"><span class="q-tag">A股（12/11收盘）</span><span class="q-name">上证指数</span></div><div class="q-val">3629.10</div><div class="q-chg down">-0.65%</div><div class="q-sub">东方财富12/11 15:09。 https://finance.eastmoney.com/a/202612113953415263.html</div></div><div class="tile"><div class="q-head"><span class="q-tag">A股（12/11收盘）</span><span class="q-name">深证成指</span></div><div class="q-val">10684.36</div><div class="q-chg down">-1.03%</div><div class="q-sub">https://finance.eastmoney.com/a/202612113953415263.html</div></div><div class="tile"><div class="q-head"><span class="q-tag">A股（12/11收盘）</span><span class="q-name">创业板指</span></div><div class="q-val">2316.96</div><div class="q-chg down">-0.96%</div><div class="q-sub">https://finance.eastmoney.com/a/202612113953415263.html</div></div><div class="tile"><div class="q-head"><span class="q-tag">A股（12/11收盘）</span><span class="q-name">科创50</span></div><div class="q-val">1347.97</div><div class="q-chg down">-2.82%</div><div class="q-sub">https://finance.eastmoney.com/a/202612113953415263.html</div></div><div class="tile"><div class="q-head"><span class="q-tag">A股（12/11收盘）</span><span class="q-name">沪深300 / 北证50</span></div><div class="q-val">3989.75 / 810.76</div><div class="q-chg down">-0.68% / -1.58%</div><div class="q-sub">东方财富12/11收评。</div></div><div class="tile"><div class="q-head"><span class="q-tag">港股（12/11收盘）</span><span class="q-name">恒生指数</span></div><div class="q-val">22227.41</div><div class="q-chg down">-197.02（-0.88%）</div><div class="q-sub">东方财富12/11 16:10；成交2143亿港元。 https://finance.eastmoney.com/a/202612113953466833.html</div></div><div class="tile"><div class="q-head"><span class="q-tag">港股（12/11收盘）</span><span class="q-name">恒生科技指数</span></div><div class="q-val">3560.25</div><div class="q-chg up">+11.15（+0.31%）</div><div class="q-sub">https://finance.eastmoney.com/a/202612113953466833.html</div></div><div class="tile"><div class="q-head"><span class="q-tag">港股（12/11收盘）</span><span class="q-name">恒生国企指数</span></div><div class="q-val">7533.42</div><div class="q-chg down">-0.11%</div><div class="q-sub">智通财经；15:30盘中口径7527.16不采用。</div></div><div class="tile"><div class="q-head"><span class="q-tag">美股（12/11收盘）</span><span class="q-name">道琼斯工业平均指数</span></div><div class="q-val">48,993.88</div><div class="q-chg down">-154.71（-0.31%）</div><div class="q-sub">美东12/11；周线-3.48%。 https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html</div></div><div class="tile"><div class="q-head"><span class="q-tag">美股（12/11收盘）</span><span class="q-name">标普500指数</span></div><div class="q-val">7,066.17</div><div class="q-chg up">+19.60（+0.28%）</div><div class="q-sub">周线-3.16%。</div></div><div class="tile"><div class="q-head"><span class="q-tag">美股（12/11收盘）</span><span class="q-name">纳斯达克综合指数</span></div><div class="q-val">23,587.96</div><div class="q-chg up">+253.62（+1.09%）</div><div class="q-sub">周线-2.48%。</div></div><div class="tile"><div class="q-head"><span class="q-tag">美股（12/11收盘）</span><span class="q-name">费城半导体指数</span></div><div class="q-val">9,167.84</div><div class="q-chg up">+4.24%</div><div class="q-sub">同花顺12/12。 https://field.10jqka.com.cn/20261212/c682819786.shtml</div></div><div class="tile"><div class="q-head"><span class="q-tag">欧洲（12/11收盘）</span><span class="q-name">英国富时100</span></div><div class="q-val">10,760.52</div><div class="q-chg down">-116.80（-1.07%）</div><div class="q-sub">RTTNews 12/11。 https://www.rttnews.com/3722629/ftse-100-falls-1-07-as-uk-economy-stagnates-in-october.aspx?type=eucom</div></div><div class="tile"><div class="q-head"><span class="q-tag">欧洲（12/11收盘）</span><span class="q-name">德国DAX / STOXX50</span></div><div class="q-val">约25,315.60 / 6,075.43</div><div class="q-chg down">-1.13% / -0.74%</div><div class="q-sub">RTTNews称欧洲股市跌0.37%–1.13%；CAC40 12/11具体收盘未核实。</div></div></div></section><section class="sec"><div class="sec-head"><span class="emoji">🔥</span><h2>热门板块涨跌</h2></div><div class="sector-row"><div class="sector-mkt">A股（12/11收盘）</div><div class="sector-side"><span class="side-label up">领涨</span><span class="chip up">小家电<b>北鼎股份/欧圣电气涨超10%</b></span><span class="chip up">教育/旅游及酒店<b>西安饮食8天6板、峨眉山A 3连板</b></span><span class="chip up">乳业/造纸<b>—</b></span></div><div class="sector-side"><span class="side-label down">领跌</span><span class="chip down">贵金属/光刻机<b>—</b></span><span class="chip down">半导体/电子化学品/先进封装<b>—</b></span></div></div><div class="sector-row"><div class="sector-mkt">港股（12/11收盘）</div><div class="sector-side"><span class="side-label up">领涨</span><span class="chip up">恒科成分<b>+0.31%</b></span></div><div class="sector-side"><span class="side-label down">领跌</span><span class="chip down">恒指权重<b>-0.88%</b></span></div></div></section><section class="sec"><div class="sec-head"><span class="emoji">🆕</span><h2>新股日历（IPO）</h2></div><div class="table-wrap"><table class="ipo"><thead><tr><th>名称</th><th>市场</th><th>关键日期</th><th>发行价</th><th>备注</th></tr></thead><tbody><tr><td class="ipo-name">优邦科技（301639）</td><td>深交所创业板</td><td>12/14 中签缴款</td><td>28.08元</td><td class="ipo-note">发行2666.67万股。</td></tr></tbody></table></div></section><section class="sec"><div class="sec-head"><span class="emoji">🥇</span><h2>黄金 &amp; 大宗商品</h2></div><div class="tiles"><div class="tile"><div class="q-head"><span class="q-tag">商品（12/11结算）</span><span class="q-name">WTI原油（2027年1月）</span></div><div class="q-val">77.20美元/桶</div><div class="q-chg down">-5.75%</div><div class="q-sub">新浪贵金属小时报12/12 14:00；并列周末简报76.95/-6.06%，时点不同不合并。 https://cj.sina.com.cn/articles/view/7857201856/1d45362c001908x2ig</div></div><div class="tile"><div class="q-head"><span class="q-tag">商品（12/11结算）</span><span class="q-name">布伦特原油（2027年2月）</span></div><div class="q-val">84.77美元/桶</div><div class="q-chg down">-6.00%</div><div class="q-sub">并列周末简报84.51/-6.29%。 https://cj.sina.com.cn/articles/view/7857201856/1d45362c001908x2ig</div></div><div class="tile"><div class="q-head"><span class="q-tag">商品（12/11结算）</span><span class="q-name">COMEX黄金（2027年2月）</span></div><div class="q-val">3,743.70美元/盎司</div><div class="q-chg down">-0.06%</div><div class="q-sub">并列周末简报3,753.40/+0.20%（不同口径）。 https://cj.sina.com.cn/articles/view/7857201856/1d45362c001908x2ig</div></div><div class="tile"><div class="q-head"><span class="q-tag">商品（12/11结算）</span><span class="q-name">COMEX白银（2027年3月）</span></div><div class="q-val">43.682美元/盎司</div><div class="q-chg down">-1.45%</div><div class="q-sub">https://cj.sina.com.cn/articles/view/7857201856/1d45362c001908x2ig</div></div></div></section><section class="sec"><div class="sec-head"><span class="emoji">💱</span><h2>汇率 &amp; 债券</h2></div><div class="tiles"><div class="tile"><div class="q-head"><span class="q-tag">外汇债券（12/11纽约尾市）</span><span class="q-name">美元指数</span></div><div class="q-val">105.49</div><div class="q-chg down">-0.17%（另作-0.1724%）</div><div class="q-sub">https://weibo.com/7940269304/RvDrVoOBh</div></div><div class="tile"><div class="q-head"><span class="q-tag">外汇债券（12/11收盘）</span><span class="q-name">在岸人民币（USD/CNY）</span></div><div class="q-val">6.6785</div><div class="q-chg down">-65点</div><div class="q-sub">16:30收盘；中间价6.7088。 https://m.cnfin.com/kx/zixun/20261211/4507887_1.html</div></div><div class="tile"><div class="q-head"><span class="q-tag">外汇债券（12/11纽约尾市）</span><span class="q-name">离岸人民币（USD/CNH）</span></div><div class="q-val">6.6856</div><div class="q-chg down">-25点</div><div class="q-sub">12/12 05:59北京时间。</div></div><div class="tile"><div class="q-head"><span class="q-tag">外汇债券（12/11）</span><span class="q-name">美国2年期/10年期国债收益率</span></div><div class="q-val">4.74% / 4.88%</div><div class="q-chg flat">—</div><div class="q-sub">东方财富财富号；12/10参考4.756%/4.911%。</div></div><div class="tile"><div class="q-head"><span class="q-tag">外汇债券（12/11）</span><span class="q-name">美国30年期国债收益率</span></div><div class="q-val">未核实</div><div class="q-chg flat">—</div><div class="q-sub">12/10参考5.286%，不冒充12/11收盘。</div></div></div></section><section class="sec"><div class="sec-head"><span class="emoji">₿</span><h2>加密货币</h2></div><div class="tiles"><div class="tile"><div class="q-head"><span class="q-tag">加密（12/13 15:00快照，非收盘）</span><span class="q-name">比特币（BTC/USD）</span></div><div class="q-val">48,350.34美元</div><div class="q-chg up">+1.66%（24h）</div><div class="q-sub">CoinGecko ts=1797145200000（07:00 UTC）；并列12/13 15:53 CoinMarketCap 48,605.52、CoinGlass UTC0日收47,839.9，时点不同不合并。 https://api.coingecko.com/api/v3/coins/bitcoin/market_chart/range?vs_currency=usd&amp;from=1796972400&amp;to=1797174000</div></div><div class="tile"><div class="q-head"><span class="q-tag">加密（12/13 15:00快照，非收盘）</span><span class="q-name">以太坊（ETH/USD）</span></div><div class="q-val">1,486.05美元</div><div class="q-chg up">+1.69%（24h）</div><div class="q-sub">CoinGecko ts=1797145200000；并列15:53 CoinMarketCap 1,492.88。 https://api.coingecko.com/api/v3/coins/ethereum/market_chart/range?vs_currency=usd&amp;from=1796972400&amp;to=1797174000</div></div></div></section><section class="sec"><div class="sec-head"><span class="emoji">📰</span><h2>今日重大财经事件</h2></div><article class="event"><h3 class="ev-title"><a href="https://mp.weixin.qq.com/s?__biz=MzYyMjc1MjkyNw==&amp;mid=2247484495&amp;idx=1&amp;sn=e76c82856af69752fc224b7b6be7461c" target="_blank" rel="noopener">财政部拟更积极财政政策，央行重申降准降息工具</a></h3><p class="ev-sum">12/13 19:36周末简报：财政部提超长期特别国债，央行强调流动性充裕、两项资本市场工具与中央汇金「类平准基金」作用。</p><p class="ev-why"><span class="lbl">影响/解读</span>为12/14开盘提供政策底预期；来源为周末汇总，非一手文件。</p><div class="ev-foot"><a class="src" href="https://mp.weixin.qq.com/s?__biz=MzYyMjc1MjkyNw==&amp;mid=2247484495&amp;idx=1&amp;sn=e76c82856af69752fc224b7b6be7461c" target="_blank" rel="noopener">周末财经简报 ↗</a></div></article><article class="event"><h3 class="ev-title"><a href="http://finance.sina.com.cn/jjxw/2026-12-13/doc-inkcypvc2157939.shtml" target="_blank" rel="noopener">12/14起深市指数样本调整生效</a></h3><p class="ev-sum">深证成指更换30只、创业板指7只、深证100 10只、创业板50 5只；中公教育被调出深证成指。</p><p class="ev-why"><span class="lbl">影响/解读</span>被动资金调仓可能放大周一开盘波动。</p><div class="ev-foot"><a class="src" href="http://finance.sina.com.cn/jjxw/2026-12-13/doc-inkcypvc2157939.shtml" target="_blank" rel="noopener">新浪财经 ↗</a></div></article><article class="event"><h3 class="ev-title"><a href="https://mp.weixin.qq.com/s?__biz=MzYyMjc1MjkyNw==&amp;mid=2247484495&amp;idx=1&amp;sn=e76c82856af69752fc224b7b6be7461c" target="_blank" rel="noopener">华为昇腾2026年出货超100万片</a></h3><p class="ev-sum">周末简报援引华为口径：昇腾系列全年出货超过100万片。</p><p class="ev-why"><span class="lbl">影响/解读</span>国产算力供给能力成为12/14华为算力链催化。</p><div class="ev-foot"><a class="src" href="https://mp.weixin.qq.com/s?__biz=MzYyMjc1MjkyNw==&amp;mid=2247484495&amp;idx=1&amp;sn=e76c82856af69752fc224b7b6be7461c" target="_blank" rel="noopener">周末财经简报 ↗</a></div></article><article class="event"><h3 class="ev-title"><a href="https://cj.sina.com.cn/articles/view/7857201856/1d45362c001908x4ic" target="_blank" rel="noopener">10家券商看好「春季行情」</a></h3><p class="ev-sum">12/13 15:55汇总：看好国内算力、消费与高股息三条线索。</p><p class="ev-why"><span class="lbl">影响/解读</span>与指数调样共同构成周一主题线索。</p><div class="ev-foot"><a class="src" href="https://cj.sina.com.cn/articles/view/7857201856/1d45362c001908x4ic" target="_blank" rel="noopener">新浪财经 ↗</a></div></article><article class="event"><h3 class="ev-title"><a href="https://mp.weixin.qq.com/s?__biz=MzYyMjc1MjkyNw==&amp;mid=2247484495&amp;idx=1&amp;sn=e76c82856af69752fc224b7b6be7461c" target="_blank" rel="noopener">美国短期拨款法案签署至2027-03-19</a></h3><p class="ev-sum">周末简报：总统于12/12签署临时拨款法案。</p><p class="ev-why"><span class="lbl">影响/解读</span>降低短期财政不确定性。</p><div class="ev-foot"><a class="src" href="https://mp.weixin.qq.com/s?__biz=MzYyMjc1MjkyNw==&amp;mid=2247484495&amp;idx=1&amp;sn=e76c82856af69752fc224b7b6be7461c" target="_blank" rel="noopener">周末财经简报 ↗</a></div></article><article class="event"><h3 class="ev-title"><a href="https://mp.weixin.qq.com/s?__biz=MzYyMjc1MjkyNw==&amp;mid=2247484495&amp;idx=1&amp;sn=e76c82856af69752fc224b7b6be7461c" target="_blank" rel="noopener">G20峰会12/14–15在迈阿密举行</a></h3><p class="ev-sum">周末简报列为本周重要日程。</p><p class="ev-why"><span class="lbl">影响/解读</span>关注全球政策表态对风险资产的影响。</p><div class="ev-foot"><a class="src" href="https://mp.weixin.qq.com/s?__biz=MzYyMjc1MjkyNw==&amp;mid=2247484495&amp;idx=1&amp;sn=e76c82856af69752fc224b7b6be7461c" target="_blank" rel="noopener">周末财经简报 ↗</a></div></article><article class="event"><h3 class="ev-title"><a href="https://api.coingecko.com/api/v3/coins/bitcoin/market_chart/range?vs_currency=usd&amp;from=1796972400&amp;to=1797174000" target="_blank" rel="noopener">周末休市，BTC反弹至4.83万美元</a></h3><p class="ev-sum">12/13 15:00 CoinGecko快照48,350.34美元/+1.66%（24h），ETH 1,486.05/+1.69%。</p><p class="ev-why"><span class="lbl">影响/解读</span>加密周末修复，但流动性偏薄，不视为趋势确认。</p><div class="ev-foot"><a class="src" href="https://api.coingecko.com/api/v3/coins/bitcoin/market_chart/range?vs_currency=usd&amp;from=1796972400&amp;to=1797174000" target="_blank" rel="noopener">CoinGecko ↗</a></div></article></section>
+  <footer>红涨绿跌 · 数据以各来源披露为准，仅供参考，不构成投资建议<br>由 Claude 汇总 · 每条均附原始来源</footer>
 </div>
 </body>
 </html></script>
