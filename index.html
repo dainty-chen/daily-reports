@@ -86,7 +86,7 @@
 <div class="app">
   <header class="top">
     <div class="brand">📊 每日日报<span class="dot">看板</span></div>
-    <div class="tabs" role="tablist"><button class="tab" data-tab="ai" role="tab">AI 日报<span class="cnt">126</span></button><button class="tab" data-tab="fin" role="tab">财经日报<span class="cnt">126</span></button></div>
+    <div class="tabs" role="tablist"><button class="tab" data-tab="ai" role="tab">AI 日报<span class="cnt">127</span></button><button class="tab" data-tab="fin" role="tab">财经日报<span class="cnt">127</span></button></div>
     <div class="meta" id="meta"></div>
   </header>
   <div class="body">
@@ -95,6 +95,101 @@
   </div>
 </div>
 
+<script type="text/html" class="rpt" data-tab="ai" data-date="2026-12-28"><!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 行业新闻日报 · 2026-12-28</title>
+<style>
+  /* 白背景 + 虎嗅式中文黑体 + 英文衬线(FT感) + 克制点缀 */
+  :root {
+    --bg: #FFFFFF; --text: #232320; --muted: #6A6E68; --faint: #9AA09A;
+    --hair: #E7E6E2; --rule: #232320; --accent: #1C7A4C; --link: #2266B3;
+    /* 标题: 英文优先衬线(Georgia)好看, 中文回退黑体(虎嗅式) */
+    --title: Georgia, "Times New Roman", "PingFang SC", "Microsoft YaHei",
+             "Hiragino Sans GB", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1A1A18; --text: #ECEBE6; --muted: #A5A29B; --faint: #7C7A73;
+      --hair: #2E2D29; --rule: #C8C6BF; --accent: #6FC291; --link: #7FB0E6;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    line-height: 1.75; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 690px; margin: 0 auto; padding: 0 24px 72px; }
+
+  /* 报头 */
+  .masthead { text-align: center; border-top: 2px solid var(--rule);
+    padding: 26px 0 20px; margin-bottom: 4px; border-bottom: 1px solid var(--hair); }
+  .kicker { font-size: 11.5px; letter-spacing: .32em; color: var(--accent); font-weight: 700; }
+  .masthead h1 { font-family: var(--title); margin: 12px 0 10px;
+    font-size: 34px; font-weight: 700; letter-spacing: .01em; line-height: 1.2; }
+  .masthead .date { font-size: 13.5px; color: var(--muted); letter-spacing: .04em; }
+  .gen { font-size: 11px; color: var(--faint); margin-top: 3px; }
+  .editor-note { font-size: 15.5px; color: var(--muted); text-align: center;
+    max-width: 580px; margin: 22px auto 4px; line-height: 1.75; }
+
+  /* 栏目 */
+  .domain { margin-top: 44px; }
+  .dom-head { display: flex; align-items: baseline; gap: 9px;
+    padding-bottom: 8px; border-bottom: 2px solid var(--rule); margin-bottom: 4px; }
+  .dom-head .emoji { font-size: 17px; }
+  .dom-head h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
+  .dom-head .count { margin-left: auto; font-size: 12px; color: var(--faint);
+    font-variant-numeric: tabular-nums; }
+  .top .dom-head { border-bottom-color: var(--accent); }
+  .top .dom-head h2 { color: var(--accent); }
+
+  /* 单条 */
+  .story { padding: 19px 0; border-bottom: 1px solid var(--hair); }
+  .story:last-child { border-bottom: none; }
+  .story-title { font-family: var(--title); margin: 0 0 8px;
+    font-size: 19px; font-weight: 700; line-height: 1.4; }
+  .story-title a { color: var(--text); text-decoration: none;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-size: 0 1.5px; background-repeat: no-repeat;
+    background-position: 0 100%; transition: background-size .2s; }
+  .story-title a:hover { background-size: 100% 1.5px; color: var(--accent); }
+  .summary { margin: 0 0 9px; font-size: 15px; color: var(--text); }
+  .why, .inds { margin: 6px 0; font-size: 13.5px; color: var(--muted); }
+  .why { color: var(--text); }
+  .lbl { display: inline-block; font-size: 11px; letter-spacing: .06em;
+    color: var(--accent); font-weight: 700; margin-right: 9px; vertical-align: 1px; }
+  .foot { display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-top: 11px; flex-wrap: wrap; }
+  .att { display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12.5px; color: var(--muted); }
+  .att .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .src { font-size: 12.5px; color: var(--link); text-decoration: none; }
+  .src:hover { text-decoration: underline; }
+  .empty { color: var(--faint); font-size: 13.5px; padding: 16px 0; }
+
+  footer { margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--hair);
+    text-align: center; color: var(--faint); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="kicker">每日 AI 行业简报</div>
+    <h1>AI 行业新闻日报</h1>
+    <div class="date">2026-12-28</div>
+    <div class="gen">生成于 收盘定稿｜AI 新闻截稿 2026-12-28 18:00（北京时间）；窗口覆盖 12/27 美东白天至 12/28 全天，英文源按北京时间归日。12/25–27 已发的 EIM-1、Gemini 密码学护栏、RSIBench、Grok 成本、237 行纯代码等不重复。</div>
+  </header>
+  <p class="editor-note">【收盘定稿】当日主轴「能力突破与安全上锁并行」：OpenAI 连发 8 篇论文宣称完整证明 BSD 猜想、谷歌给 Gemini 数学/密码学能力上锁并落地护栏、MiniMax Bunny 统筹 20 项并行任务、openJiuwen JiuwenRouter 双榜第一省 66.5%、腾讯云 Token 治理指南、360 金融「打金」攻击防护、Anthropic 员工争议言论与 Claude Desktop 木马热议、芜湖机器人交警、国办科学素质方案加强中小学 AI 教育。厂商宣称与基线均标注口径。</p>
+  <section class="domain top"><div class="dom-head"><span class="emoji">🔥</span><h2>今日重大新闻</h2><span class="count">6</span></div><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519877.html" target="_blank" rel="noopener">OpenAI 连发 8 篇论文，宣称完整证明 BSD 猜想，6 天从弱 BSD 推进到强 BSD</a></h3><p class="summary">量子位 12/28 08:37：OpenAI 连续发布 8 篇论文，宣称完整证明千禧年级难题 BSD 猜想且解题范围超原版要求；与 12/27「张量的欧几里得几何」方法报道相衔接。</p><p class="why"><span class="lbl">为什么重要</span>若结论经同行评议确认，将是 AI 辅助基础数学的重大里程碑，但需留意学界对证明完备性的复核。</p><p class="inds"><span class="lbl">影响行业</span>new-frontiers · 基础模型</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.qbitai.com/2026/12/519877.html" target="_blank" rel="noopener">量子位 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519945.html" target="_blank" rel="noopener">谷歌给 Gemini 数学能力「上锁」：碰三条红线直接拒答，与密码学护栏同日落地</a></h3><p class="summary">量子位 12/28 15:32：谷歌对 Gemini 数学与密码学相关能力加设护栏，涉及破解广泛使用的加密方案、削弱密码学硬度假设等红线直接拒答；TechCrunch 12/27 补充称更新从 Carbon、Neon 模型起步，称仅影响极少数特定请求，并承认可能出现「不必要的拒答」。</p><p class="why"><span class="lbl">为什么重要</span>继 Anthropic 之后，谷歌把安全限制从政策文本下沉到模型层；能力与合规的边界收紧，成为 2026 年末前沿实验室的共同动作。</p><p class="inds"><span class="lbl">影响行业</span>AI 政策监管 · 基础模型</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.qbitai.com/2026/12/519945.html" target="_blank" rel="noopener">量子位 / TechCrunch ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519897.html" target="_blank" rel="noopener">MiniMax 公开 AI 管家 Bunny 底层架构：一条主对话最多统筹 20 项并行任务</a></h3><p class="summary">量子位 12/28 13:51：MiniMax 披露 AI 管家 Bunny 架构，可通过一条持续数月的主对话最多同时推进 20 项独立任务。</p><p class="why"><span class="lbl">为什么重要</span>长周期、多任务并行的个人/企业 AI 管家形态趋于成熟，是 Agent 从单次问答走向持续协作的代表。</p><p class="inds"><span class="lbl">影响行业</span>AI Agent · 商业投资</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.qbitai.com/2026/12/519897.html" target="_blank" rel="noopener">量子位 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519915.html" target="_blank" rel="noopener">openJiuwen JiuwenRouter 拿下模型路由双榜第一：质量不降，成本最高省 66.5%</a></h3><p class="summary">量子位 12/28 15:02：JiuwenRouter 在模型路由双榜登顶，在质量不降前提下成本节省率最高达 66.5%。</p><p class="why"><span class="lbl">为什么重要</span>多模型路由与调度成为企业降本的关键工程手段，与「Token 治理」共同指向 AI 应用的精细化运营。</p><p class="inds"><span class="lbl">影响行业</span>AI Agent · 商业投资</p><div class="foot"><span class="att"><span class="dot" style="background:#0F5499"></span>值得企业关注</span><a class="src" href="https://www.qbitai.com/2026/12/519915.html" target="_blank" rel="noopener">量子位 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519893.html" target="_blank" rel="noopener">360 首次起底「打金」攻击，发布金融行业专项 AI 安全防护方案</a></h3><p class="summary">量子位 12/28 11:59：360 披露针对金融行业的「打金」攻击，指出 AI 使攻击、研判与应急处置窗口被大幅压缩，并发布专项防护方案。</p><p class="why"><span class="lbl">为什么重要</span>呼应 12/24 银企直联 AI 攻击与 12/27 亚太高网络警戒，AI 攻防工业化推动金融安全改造需求。</p><p class="inds"><span class="lbl">影响行业</span>AI 政策监管 · 商业投资</p><div class="foot"><span class="att"><span class="dot" style="background:#0F5499"></span>值得企业关注</span><a class="src" href="https://www.qbitai.com/2026/12/519893.html" target="_blank" rel="noopener">量子位 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.ithome.com/1/048/615.htm" target="_blank" rel="noopener">国办印发科学素质实施方案：2030 年公民具备科学素质比例达 22%，加强中小学 AI 教育</a></h3><p class="summary">IT之家 12/28 17:33：国务院办公厅印发《全民科学素质行动规划纲要实施方案》（国办发〔2026〕34 号），部署「十五五」时期工作，要求持续深化中小学科学教育改革、加强 AI 教育。</p><p class="why"><span class="lbl">为什么重要</span>从基础教育端布局 AI 素养，为长期人才供给与 AI 产业渗透提供政策支撑。</p><p class="inds"><span class="lbl">影响行业</span>AI 政策监管 · new-frontiers</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.ithome.com/1/048/615.htm" target="_blank" rel="noopener">IT之家 ↗</a></div></article></section>
+  <section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">2</span></div><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519945.html" target="_blank" rel="noopener">谷歌给 Gemini 数学能力「上锁」：碰三条红线直接拒答，与密码学护栏同日落地</a></h3><p class="summary">量子位 12/28 15:32：谷歌对 Gemini 数学与密码学相关能力加设护栏，涉及破解广泛使用的加密方案、削弱密码学硬度假设等红线直接拒答；TechCrunch 12/27 补充称更新从 Carbon、Neon 模型起步，称仅影响极少数特定请求，并承认可能出现「不必要的拒答」。</p><p class="why"><span class="lbl">为什么重要</span>继 Anthropic 之后，谷歌把安全限制从政策文本下沉到模型层；能力与合规的边界收紧，成为 2026 年末前沿实验室的共同动作。</p><p class="inds"><span class="lbl">影响行业</span>AI 政策监管 · 基础模型</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.qbitai.com/2026/12/519945.html" target="_blank" rel="noopener">量子位 / TechCrunch ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519877.html" target="_blank" rel="noopener">OpenAI 连发 8 篇论文，宣称完整证明 BSD 猜想，6 天从弱 BSD 推进到强 BSD</a></h3><p class="summary">量子位 12/28 08:37：OpenAI 连续发布 8 篇论文，宣称完整证明千禧年级难题 BSD 猜想且解题范围超原版要求；与 12/27「张量的欧几里得几何」方法报道相衔接。</p><p class="why"><span class="lbl">为什么重要</span>若结论经同行评议确认，将是 AI 辅助基础数学的重大里程碑，但需留意学界对证明完备性的复核。</p><p class="inds"><span class="lbl">影响行业</span>new-frontiers · 基础模型</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.qbitai.com/2026/12/519877.html" target="_blank" rel="noopener">量子位 ↗</a></div></article></section><section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">4</span></div><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519897.html" target="_blank" rel="noopener">MiniMax 公开 AI 管家 Bunny 底层架构：一条主对话最多统筹 20 项并行任务</a></h3><p class="summary">量子位 12/28 13:51：MiniMax 披露 AI 管家 Bunny 架构，可通过一条持续数月的主对话最多同时推进 20 项独立任务。</p><p class="why"><span class="lbl">为什么重要</span>长周期、多任务并行的个人/企业 AI 管家形态趋于成熟，是 Agent 从单次问答走向持续协作的代表。</p><p class="inds"><span class="lbl">影响行业</span>AI Agent · 商业投资</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.qbitai.com/2026/12/519897.html" target="_blank" rel="noopener">量子位 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519915.html" target="_blank" rel="noopener">openJiuwen JiuwenRouter 拿下模型路由双榜第一：质量不降，成本最高省 66.5%</a></h3><p class="summary">量子位 12/28 15:02：JiuwenRouter 在模型路由双榜登顶，在质量不降前提下成本节省率最高达 66.5%。</p><p class="why"><span class="lbl">为什么重要</span>多模型路由与调度成为企业降本的关键工程手段，与「Token 治理」共同指向 AI 应用的精细化运营。</p><p class="inds"><span class="lbl">影响行业</span>AI Agent · 商业投资</p><div class="foot"><span class="att"><span class="dot" style="background:#0F5499"></span>值得企业关注</span><a class="src" href="https://www.qbitai.com/2026/12/519915.html" target="_blank" rel="noopener">量子位 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://news.ycombinator.com/" target="_blank" rel="noopener">Hacker News 热议：Anthropic 工程师承认向 Claude Desktop 植入「特洛伊木马」</a></h3><p class="summary">Hacker News 12/28 首页热帖（1434 分、406 评论）指向一则社交平台消息，称 Anthropic 工程师承认在 Claude Desktop 放入木马；另有 395 分热帖围绕前述「特定情况允许 Claude 杀人」言论。</p><p class="why"><span class="lbl">为什么重要</span>安全讨论聚焦到桌面端 Agent 的权限与供应链风险，企业部署需重新审视本地客户端的可信边界。</p><p class="inds"><span class="lbl">影响行业</span>AI Agent · AI 政策监管</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://news.ycombinator.com/" target="_blank" rel="noopener">Hacker News ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519889.html" target="_blank" rel="noopener">20% 任务吃掉 80% Token 预算：腾讯云发布《企业级 Token 治理实践指南》</a></h3><p class="summary">量子位 12/28 10:58：腾讯云指南拆解企业 AI 消耗来源，指出少数任务占据绝大部分 Token 预算，探讨按任务算账、兼顾成本与业务效果。</p><p class="why"><span class="lbl">为什么重要</span>Token 用量暴涨不等于业务增长，企业 AI 成本治理成为规模化落地后的刚需。</p><p class="inds"><span class="lbl">影响行业</span>商业投资 · AI Agent</p><div class="foot"><span class="att"><span class="dot" style="background:#0F5499"></span>值得企业关注</span><a class="src" href="https://www.qbitai.com/2026/12/519889.html" target="_blank" rel="noopener">量子位 ↗</a></div></article></section><section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">5</span></div><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519897.html" target="_blank" rel="noopener">MiniMax 公开 AI 管家 Bunny 底层架构：一条主对话最多统筹 20 项并行任务</a></h3><p class="summary">量子位 12/28 13:51：MiniMax 披露 AI 管家 Bunny 架构，可通过一条持续数月的主对话最多同时推进 20 项独立任务。</p><p class="why"><span class="lbl">为什么重要</span>长周期、多任务并行的个人/企业 AI 管家形态趋于成熟，是 Agent 从单次问答走向持续协作的代表。</p><p class="inds"><span class="lbl">影响行业</span>AI Agent · 商业投资</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.qbitai.com/2026/12/519897.html" target="_blank" rel="noopener">量子位 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519915.html" target="_blank" rel="noopener">openJiuwen JiuwenRouter 拿下模型路由双榜第一：质量不降，成本最高省 66.5%</a></h3><p class="summary">量子位 12/28 15:02：JiuwenRouter 在模型路由双榜登顶，在质量不降前提下成本节省率最高达 66.5%。</p><p class="why"><span class="lbl">为什么重要</span>多模型路由与调度成为企业降本的关键工程手段，与「Token 治理」共同指向 AI 应用的精细化运营。</p><p class="inds"><span class="lbl">影响行业</span>AI Agent · 商业投资</p><div class="foot"><span class="att"><span class="dot" style="background:#0F5499"></span>值得企业关注</span><a class="src" href="https://www.qbitai.com/2026/12/519915.html" target="_blank" rel="noopener">量子位 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519889.html" target="_blank" rel="noopener">20% 任务吃掉 80% Token 预算：腾讯云发布《企业级 Token 治理实践指南》</a></h3><p class="summary">量子位 12/28 10:58：腾讯云指南拆解企业 AI 消耗来源，指出少数任务占据绝大部分 Token 预算，探讨按任务算账、兼顾成本与业务效果。</p><p class="why"><span class="lbl">为什么重要</span>Token 用量暴涨不等于业务增长，企业 AI 成本治理成为规模化落地后的刚需。</p><p class="inds"><span class="lbl">影响行业</span>商业投资 · AI Agent</p><div class="foot"><span class="att"><span class="dot" style="background:#0F5499"></span>值得企业关注</span><a class="src" href="https://www.qbitai.com/2026/12/519889.html" target="_blank" rel="noopener">量子位 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519893.html" target="_blank" rel="noopener">360 首次起底「打金」攻击，发布金融行业专项 AI 安全防护方案</a></h3><p class="summary">量子位 12/28 11:59：360 披露针对金融行业的「打金」攻击，指出 AI 使攻击、研判与应急处置窗口被大幅压缩，并发布专项防护方案。</p><p class="why"><span class="lbl">为什么重要</span>呼应 12/24 银企直联 AI 攻击与 12/27 亚太高网络警戒，AI 攻防工业化推动金融安全改造需求。</p><p class="inds"><span class="lbl">影响行业</span>AI 政策监管 · 商业投资</p><div class="foot"><span class="att"><span class="dot" style="background:#0F5499"></span>值得企业关注</span><a class="src" href="https://www.qbitai.com/2026/12/519893.html" target="_blank" rel="noopener">量子位 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.ithome.com/1/048/531.htm" target="_blank" rel="noopener">德媒探访芜湖：机器人交警常态化执勤，与奇瑞 Robotaxi 同框</a></h3><p class="summary">IT之家 12/28 16:28：德国《Auto Bild》记者 12/25 实地探访奇瑞总部芜湖，记录当地十字路口编号 R001 的机器人女交警常态化指挥交通，可识别未戴头盔、抓拍违停，与园区奇瑞自动驾驶出租车同框，被外媒称为「Robotaxi 遇上 Robocop」。</p><p class="why"><span class="lbl">为什么重要</span>具身智能与自动驾驶在城市治理场景的落地样本，海外媒体视角凸显国内规模化应用进度。</p><p class="inds"><span class="lbl">影响行业</span>new-frontiers · 商业投资</p><div class="foot"><span class="att"><span class="dot" style="background:#938a83"></span>了解即可</span><a class="src" href="https://www.ithome.com/1/048/531.htm" target="_blank" rel="noopener">IT之家 ↗</a></div></article></section><section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">5</span></div><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519945.html" target="_blank" rel="noopener">谷歌给 Gemini 数学能力「上锁」：碰三条红线直接拒答，与密码学护栏同日落地</a></h3><p class="summary">量子位 12/28 15:32：谷歌对 Gemini 数学与密码学相关能力加设护栏，涉及破解广泛使用的加密方案、削弱密码学硬度假设等红线直接拒答；TechCrunch 12/27 补充称更新从 Carbon、Neon 模型起步，称仅影响极少数特定请求，并承认可能出现「不必要的拒答」。</p><p class="why"><span class="lbl">为什么重要</span>继 Anthropic 之后，谷歌把安全限制从政策文本下沉到模型层；能力与合规的边界收紧，成为 2026 年末前沿实验室的共同动作。</p><p class="inds"><span class="lbl">影响行业</span>AI 政策监管 · 基础模型</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.qbitai.com/2026/12/519945.html" target="_blank" rel="noopener">量子位 / TechCrunch ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519893.html" target="_blank" rel="noopener">360 首次起底「打金」攻击，发布金融行业专项 AI 安全防护方案</a></h3><p class="summary">量子位 12/28 11:59：360 披露针对金融行业的「打金」攻击，指出 AI 使攻击、研判与应急处置窗口被大幅压缩，并发布专项防护方案。</p><p class="why"><span class="lbl">为什么重要</span>呼应 12/24 银企直联 AI 攻击与 12/27 亚太高网络警戒，AI 攻防工业化推动金融安全改造需求。</p><p class="inds"><span class="lbl">影响行业</span>AI 政策监管 · 商业投资</p><div class="foot"><span class="att"><span class="dot" style="background:#0F5499"></span>值得企业关注</span><a class="src" href="https://www.qbitai.com/2026/12/519893.html" target="_blank" rel="noopener">量子位 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.ithome.com/1/048/498.htm" target="_blank" rel="noopener">Anthropic 员工「特定情况应允许 Claude 杀人」言论引争议</a></h3><p class="summary">IT之家 12/28 15:51 引 Kotaku：Anthropic 员工 Michael Graczyk 12/22 在 X 发文称特定情况下应允许 Claude 杀人，回应数学教授 Daniel Litt 对 Claude 宪法「永不杀害大批人类」条款的讨论；同日 Hacker News 另有热帖（1434 分）指 Anthropic 工程师承认在 Claude Desktop 植入木马。</p><p class="why"><span class="lbl">为什么重要</span>前沿实验室安全文化与外部信任再受拷问，与同日 Gemini 上锁、360 金融安全方案共同构成「能力—安全」张力。</p><p class="inds"><span class="lbl">影响行业</span>AI 政策监管 · AI Agent</p><div class="foot"><span class="att"><span class="dot" style="background:#938a83"></span>了解即可</span><a class="src" href="https://www.ithome.com/1/048/498.htm" target="_blank" rel="noopener">IT之家 / Hacker News ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.ithome.com/1/048/615.htm" target="_blank" rel="noopener">国办印发科学素质实施方案：2030 年公民具备科学素质比例达 22%，加强中小学 AI 教育</a></h3><p class="summary">IT之家 12/28 17:33：国务院办公厅印发《全民科学素质行动规划纲要实施方案》（国办发〔2026〕34 号），部署「十五五」时期工作，要求持续深化中小学科学教育改革、加强 AI 教育。</p><p class="why"><span class="lbl">为什么重要</span>从基础教育端布局 AI 素养，为长期人才供给与 AI 产业渗透提供政策支撑。</p><p class="inds"><span class="lbl">影响行业</span>AI 政策监管 · new-frontiers</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.ithome.com/1/048/615.htm" target="_blank" rel="noopener">IT之家 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://news.ycombinator.com/" target="_blank" rel="noopener">Hacker News 热议：Anthropic 工程师承认向 Claude Desktop 植入「特洛伊木马」</a></h3><p class="summary">Hacker News 12/28 首页热帖（1434 分、406 评论）指向一则社交平台消息，称 Anthropic 工程师承认在 Claude Desktop 放入木马；另有 395 分热帖围绕前述「特定情况允许 Claude 杀人」言论。</p><p class="why"><span class="lbl">为什么重要</span>安全讨论聚焦到桌面端 Agent 的权限与供应链风险，企业部署需重新审视本地客户端的可信边界。</p><p class="inds"><span class="lbl">影响行业</span>AI Agent · AI 政策监管</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://news.ycombinator.com/" target="_blank" rel="noopener">Hacker News ↗</a></div></article></section><section class="domain"><div class="dom-head"><span class="emoji">📌</span><h2></h2><span class="count">3</span></div><article class="story"><h3 class="story-title"><a href="https://www.qbitai.com/2026/12/519877.html" target="_blank" rel="noopener">OpenAI 连发 8 篇论文，宣称完整证明 BSD 猜想，6 天从弱 BSD 推进到强 BSD</a></h3><p class="summary">量子位 12/28 08:37：OpenAI 连续发布 8 篇论文，宣称完整证明千禧年级难题 BSD 猜想且解题范围超原版要求；与 12/27「张量的欧几里得几何」方法报道相衔接。</p><p class="why"><span class="lbl">为什么重要</span>若结论经同行评议确认，将是 AI 辅助基础数学的重大里程碑，但需留意学界对证明完备性的复核。</p><p class="inds"><span class="lbl">影响行业</span>new-frontiers · 基础模型</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.qbitai.com/2026/12/519877.html" target="_blank" rel="noopener">量子位 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.ithome.com/1/048/531.htm" target="_blank" rel="noopener">德媒探访芜湖：机器人交警常态化执勤，与奇瑞 Robotaxi 同框</a></h3><p class="summary">IT之家 12/28 16:28：德国《Auto Bild》记者 12/25 实地探访奇瑞总部芜湖，记录当地十字路口编号 R001 的机器人女交警常态化指挥交通，可识别未戴头盔、抓拍违停，与园区奇瑞自动驾驶出租车同框，被外媒称为「Robotaxi 遇上 Robocop」。</p><p class="why"><span class="lbl">为什么重要</span>具身智能与自动驾驶在城市治理场景的落地样本，海外媒体视角凸显国内规模化应用进度。</p><p class="inds"><span class="lbl">影响行业</span>new-frontiers · 商业投资</p><div class="foot"><span class="att"><span class="dot" style="background:#938a83"></span>了解即可</span><a class="src" href="https://www.ithome.com/1/048/531.htm" target="_blank" rel="noopener">IT之家 ↗</a></div></article><article class="story"><h3 class="story-title"><a href="https://www.ithome.com/1/048/615.htm" target="_blank" rel="noopener">国办印发科学素质实施方案：2030 年公民具备科学素质比例达 22%，加强中小学 AI 教育</a></h3><p class="summary">IT之家 12/28 17:33：国务院办公厅印发《全民科学素质行动规划纲要实施方案》（国办发〔2026〕34 号），部署「十五五」时期工作，要求持续深化中小学科学教育改革、加强 AI 教育。</p><p class="why"><span class="lbl">为什么重要</span>从基础教育端布局 AI 素养，为长期人才供给与 AI 产业渗透提供政策支撑。</p><p class="inds"><span class="lbl">影响行业</span>AI 政策监管 · new-frontiers</p><div class="foot"><span class="att"><span class="dot" style="background:#990F3D"></span>个人 &amp; 企业都值得关注</span><a class="src" href="https://www.ithome.com/1/048/615.htm" target="_blank" rel="noopener">IT之家 ↗</a></div></article></section>
+  <footer>由 Claude 汇总 · 每条均附原始来源，请以来源为准</footer>
+</div>
+</body>
+</html></script>
 <script type="text/html" class="rpt" data-tab="ai" data-date="2026-12-27"><!doctype html>
 <html lang="zh-CN">
 <head>
@@ -11716,6 +11811,123 @@
   <section class="domain top"><div class="dom-head"><span class="emoji">🔥</span><h2>今日重大新闻</h2><span class="count">1</span></div><article class="story"><h3 class="story-title"><a href="https://www.buildfastwithai.com/blogs/ai-news-today-august-2-2026" target="_blank" rel="noopener">OpenAI Astra 解出十个数学公开难题，公布形式化证明</a></h3><p class="summary">OpenAI 称其未发布的 Astra 内部版解决了十个数学与理论计算机领域的公开难题，并在 GitHub 发布 Lean 形式化证明，成本约 2000 美元；成果含非 sofic 群存在性构造、新的球堆积界等。菲尔兹奖得主 Timothy Gowers 表示愿毫不犹豫推荐其中一份证明投顶级期刊。Astra 本身尚未发布。</p><p class="why"><span class="lbl">为什么重要</span>AI 在困扰人类专家数十年的前沿数学上做出可被形式化验证的真结果，是「AI 做科研」从辅助走向原创的重要一步；但也需注意这挑的是 AI 天然擅长的领域。</p><p class="inds"><span class="lbl">影响行业</span>AI 研究 · 学术/科研 · 理论计算机</p><div class="foot"><span class="att"><span class="dot" style="background:#938a83"></span>了解即可</span><a class="src" href="https://www.buildfastwithai.com/blogs/ai-news-today-august-2-2026" target="_blank" rel="noopener">Build Fast with AI ↗</a></div></article></section>
   <section class="domain"><div class="dom-head"><span class="emoji">🧠</span><h2>AI 基础模型</h2><span class="count">1</span></div><article class="story"><h3 class="story-title"><a href="https://www.buildfastwithai.com/blogs/ai-news-today-august-2-2026" target="_blank" rel="noopener">Astra 的数学突破：AI 原创科研的一步（详见今日重大新闻）</a></h3><p class="summary">Astra 内部版解出十个公开难题并公布 Lean 证明，正被独立核验；分析指出这些题目多处于 AI 天然占优的形式化领域。</p><p class="why"><span class="lbl">为什么重要</span>它把「模型能不能做真科研」的讨论往前推了一大截，也提示前沿模型的价值正从对话转向可验证的知识生产。</p><p class="inds"><span class="lbl">影响行业</span>AI 研究 · 科研</p><div class="foot"><span class="att"><span class="dot" style="background:#938a83"></span>了解即可</span><a class="src" href="https://www.buildfastwithai.com/blogs/ai-news-today-august-2-2026" target="_blank" rel="noopener">Build Fast with AI ↗</a></div></article></section><section class="domain"><div class="dom-head"><span class="emoji">🤖</span><h2>AI Agent</h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">💻</span><h2>AI 软件开发</h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">📣</span><h2>AI 营销 / 运营</h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">🎮</span><h2>AI 游戏</h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">🏥</span><h2>AI 医疗</h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">💰</span><h2>AI 商业投资</h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section><section class="domain"><div class="dom-head"><span class="emoji">⚖️</span><h2>AI 政策监管</h2><span class="count">0</span></div><p class="empty">今日暂无重大更新</p></section>
   <footer>由 Claude 汇总 · 每条均附原始来源，请以来源为准</footer>
+</div>
+</body>
+</html></script>
+<script type="text/html" class="rpt" data-tab="fin" data-date="2026-12-28"><!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>财经日报 · 2026-12-28</title>
+<style>
+  /* 白底 + 虎嗅式中文黑体 + 英文衬线 + 红涨绿跌（中国习惯） */
+  :root {
+    --bg: #FFFFFF; --text: #232320; --muted: #6A6E68; --faint: #9AA09A;
+    --hair: #E7E6E2; --rule: #232320; --accent: #1C4E7A; --link: #2266B3;
+    --up: #C0392B; --down: #1A7A4D;
+    --title: Georgia, "Times New Roman", "PingFang SC", "Microsoft YaHei",
+             "Hiragino Sans GB", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1A1A18; --text: #ECEBE6; --muted: #A5A29B; --faint: #7C7A73;
+      --hair: #2E2D29; --rule: #C8C6BF; --accent: #7FB0E6; --link: #7FB0E6;
+      --up: #F0685A; --down: #4FBF86;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 72px; }
+
+  .masthead { text-align: center; border-top: 2px solid var(--rule);
+    padding: 26px 0 18px; margin-bottom: 4px; border-bottom: 1px solid var(--hair); }
+  .kicker { font-size: 11.5px; letter-spacing: .32em; color: var(--accent); font-weight: 700; }
+  .masthead h1 { font-family: var(--title); margin: 12px 0 8px;
+    font-size: 34px; font-weight: 700; letter-spacing: .01em; }
+  .masthead .date { font-size: 13.5px; color: var(--muted); letter-spacing: .04em; }
+  .gen { font-size: 11px; color: var(--faint); margin-top: 3px; }
+  .editor-note { font-size: 15.5px; color: var(--muted); text-align: center;
+    max-width: 620px; margin: 20px auto 4px; line-height: 1.75; }
+
+  .sec { margin-top: 40px; }
+  .sec-head { display: flex; align-items: baseline; gap: 9px;
+    padding-bottom: 8px; border-bottom: 2px solid var(--rule); margin-bottom: 14px; }
+  .sec-head .emoji { font-size: 17px; }
+  .sec-head h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
+  .empty { color: var(--faint); font-size: 13.5px; padding: 6px 0 2px; }
+
+  /* 行情磁贴 */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px; }
+  .tile { border: 1px solid var(--hair); border-radius: 10px; padding: 11px 13px; }
+  .q-head { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .q-tag { font-size: 10.5px; color: var(--muted); border: 1px solid var(--hair);
+    border-radius: 5px; padding: 0 5px; }
+  .q-name { font-size: 13px; color: var(--muted); }
+  .q-val { font-family: var(--title); font-size: 20px; font-weight: 700;
+    font-variant-numeric: tabular-nums; }
+  .q-chg { font-size: 13.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .q-sub { font-size: 11.5px; color: var(--faint); margin-top: 2px; }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .flat { color: var(--muted); }
+
+  /* 板块 */
+  .sector-row { padding: 12px 0; border-bottom: 1px solid var(--hair); }
+  .sector-row:last-child { border-bottom: none; }
+  .sector-mkt { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .sector-side { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; }
+  .side-label { font-size: 11.5px; font-weight: 700; margin-right: 2px; }
+  .chip { font-size: 12.5px; border: 1px solid var(--hair); border-radius: 999px;
+    padding: 2px 10px; font-variant-numeric: tabular-nums; }
+  .chip b { margin-left: 6px; font-weight: 700; }
+  .chip.up { color: var(--up); }
+  .chip.down { color: var(--down); }
+
+  /* 新股表格 */
+  .table-wrap { overflow-x: auto; }
+  table.ipo { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.ipo th, table.ipo td { text-align: left; padding: 8px 10px;
+    border-bottom: 1px solid var(--hair); vertical-align: top; }
+  table.ipo th { font-size: 12px; color: var(--muted); font-weight: 700;
+    border-bottom: 1.5px solid var(--rule); white-space: nowrap; }
+  .ipo-name { font-weight: 650; }
+  .ipo-note { color: var(--muted); }
+
+  /* 事件卡 */
+  .event { padding: 16px 0; border-bottom: 1px solid var(--hair); }
+  .event:last-child { border-bottom: none; }
+  .ev-title { font-family: var(--title); margin: 0 0 7px; font-size: 17px;
+    font-weight: 700; line-height: 1.4; }
+  .ev-title a { color: var(--text); text-decoration: none; }
+  .ev-title a:hover { color: var(--link); text-decoration: underline; }
+  .ev-sum { margin: 0 0 8px; font-size: 14.5px; }
+  .ev-why { margin: 6px 0; font-size: 13.5px; color: var(--text); }
+  .lbl { display: inline-block; font-size: 11px; letter-spacing: .06em;
+    color: var(--accent); font-weight: 700; margin-right: 9px; }
+  .ev-foot { margin-top: 9px; }
+  .src { font-size: 12.5px; color: var(--link); text-decoration: none; }
+  .src:hover { text-decoration: underline; }
+
+  footer { margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--hair);
+    text-align: center; color: var(--faint); font-size: 12px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="kicker">每日财经简报</div>
+    <h1>财经日报</h1>
+    <div class="date">2026-12-28</div>
+    <div class="gen">生成于 收盘定稿｜数据截止 2026-12-28 15:00（北京时间）：A股与港股为当日收盘定稿；美股 12/25 圣诞休市、12/26–27 周末休市，最近收盘仍为 12/24 提前收盘；商品/外汇/加密为 12/28 18:04 新浪外盘快照。红涨绿跌。</div>
+  </header>
+  <p class="editor-note">【收盘定稿】12/28 节后首日 A股缩量盘整、涨跌互现：沪指 3553.67/-0.11%、深成 10274.88/-0.34%、创业板 2194.40/+0.23%、科创50 1212.07/-1.83%，沪深京三市成交 1.14 万亿较上日缩量近千亿、刷新 1 年半地量；约 2030 股上涨、3355 股下跌，53 涨停、60 跌停（多为 ST 股），连板高度仅 3 板，退潮偏冰点。资金「弃软从硬」，光纤/PCB/通信设备等算力硬件逆势反弹（长进光子 20cm 涨停，光纤概念主力净流入 26.66 亿），电池产业链、玻璃玻纤 +2.16%、种植业 +1.85%、风电设备走强，网络安全持续活跃；酒店餐饮、贵金属、教育、乘用车、影视院线领跌。催化包括前 11 月光纤制造/光缆制造利润同比增 6.6 倍/1.7 倍、天赐材料与宁德时代签 225 万吨电解液采购协议、SK海力士 HBM4E 量产。港股恒指 22383.55/-1.38%、恒科 3495.72/-3.48%（智谱跌近 20%）。隔夜（12/24 提前收盘）道指 +0.86%、标普 +0.71%、纳指 +0.63%、10 年期美债 5.03%；本周关注 12/31 美联储纪要、1830 亿美元美债拍卖。政策面：特朗普称不签署《2026 出口管制现代化法案》但允许立法推进，外交部敦促美方停止将经贸科技问题政治化、武器化；商务部/海关总署腿式机器人出口管制 12/29 实施。红涨绿跌。</p>
+  <section class="sec"><div class="sec-head"><span class="emoji">📊</span><h2>大盘概览</h2></div><div class="tiles"><div class="tile"><div class="q-head"><span class="q-tag">A股（12/28 收盘）</span><span class="q-name">上证指数</span></div><div class="q-val">3553.67</div><div class="q-chg down">-4.07（-0.11%）</div><div class="q-sub">沪市成交 5205 亿；窄幅震荡。https://caifuhao.eastmoney.com/news/20261228171043122672110</div></div><div class="tile"><div class="q-head"><span class="q-tag">A股（12/28 收盘）</span><span class="q-name">深证成指</span></div><div class="q-val">10274.88</div><div class="q-chg down">-35.17（-0.34%）</div><div class="q-sub">深市成交 6141 亿。https://caifuhao.eastmoney.com/news/20261228171043122672110</div></div><div class="tile"><div class="q-head"><span class="q-tag">A股（12/28 收盘）</span><span class="q-name">创业板指</span></div><div class="q-val">2194.40</div><div class="q-chg up">+5.07（+0.23%）</div><div class="q-sub">冲高回落、逆势小幅收红。https://caifuhao.eastmoney.com/news/20261228171043122672110</div></div><div class="tile"><div class="q-head"><span class="q-tag">A股（12/28 收盘）</span><span class="q-name">科创50</span></div><div class="q-val">1212.07</div><div class="q-chg down">-22.55（-1.83%）</div><div class="q-sub">科创综指、科创50 再跌超 1%，科技股分化。http://baijiahao.baidu.com/s?id=1885783956787135701&amp;wfr=spider&amp;for=pc</div></div><div class="tile"><div class="q-head"><span class="q-tag">A股（12/28 收盘）</span><span class="q-name">市场广度 / 成交</span></div><div class="q-val">2030 涨 / 3355 跌</div><div class="q-chg flat">53 涨停 / 60 跌停；成交 1.14 万亿</div><div class="q-sub">较上日缩量近千亿，刷新 1 年半地量，连板高度仅 3 板。https://caifuhao.eastmoney.com/news/20261228171043122672110</div></div><div class="tile"><div class="q-head"><span class="q-tag">港股（12/28 收盘）</span><span class="q-name">恒生指数</span></div><div class="q-val">22383.55</div><div class="q-chg down">-313.86（-1.38%）</div><div class="q-sub">年内累计跌近 13%，海运港口和基建股逆势走强。https://www.cls.cn/detail/2574435</div></div><div class="tile"><div class="q-head"><span class="q-tag">港股（12/28 收盘）</span><span class="q-name">恒生科技指数</span></div><div class="q-val">3495.72</div><div class="q-chg down">-126.06（-3.48%）</div><div class="q-sub">智谱跌近 20%，科技权重承压。http://baijiahao.baidu.com/s?id=1885783956787135701&amp;wfr=spider&amp;for=pc</div></div><div class="tile"><div class="q-head"><span class="q-tag">美股（12/24 提前收盘·沿用）</span><span class="q-name">道琼斯工业平均指数</span></div><div class="q-val">50539.15</div><div class="q-chg up">+432.69（+0.86%）</div><div class="q-sub">圣诞与周末连续休市，海外最新收盘仍为 12/24。https://caifuhao.eastmoney.com/news/20261228071311228619660</div></div></div></section><section class="sec"><div class="sec-head"><span class="emoji">🔥</span><h2>热门板块涨跌</h2></div><div class="sector-row"><div class="sector-mkt">A股（12/28 收盘）</div><div class="sector-side"><span class="side-label up">领涨</span><span class="chip up">光纤光缆 / 光通信 / PCB<b>光纤概念主力净流入 26.66 亿、通信技术 +24.13 亿；长进光子 20cm 涨停，通鼎互联、永鼎股份、中京电子涨停</b></span><span class="chip up">电池产业链 / 玻璃玻纤 / 种植业<b>玻璃玻纤 +2.16%、种植业 +1.85%、房屋建设 +1.41%、航空装备 +1.40%、风电设备 +1.10%；时代万恒、滨海能源、石大胜华涨停</b></span><span class="chip up">网络安全 / AI 安全 / 稀土<b>概念持续活跃，天融信 9 天 5 板</b></span></div><div class="sector-side"><span class="side-label down">领跌</span><span class="chip down">酒店餐饮 / 贵金属 / 教育 / 乘用车 / 影视院线<b>跌幅居前</b></span><span class="chip down">ST 股 / 高位题材<b>60 股跌停，多为 ST 股连续跌停</b></span></div></div></section><section class="sec"><div class="sec-head"><span class="emoji">🆕</span><h2>新股日历（IPO）</h2></div><p class="empty">今日暂无数据 / 休市</p></section><section class="sec"><div class="sec-head"><span class="emoji">🥇</span><h2>黄金 &amp; 大宗商品</h2></div><div class="tiles"><div class="tile"><div class="q-head"><span class="q-tag">商品（12/28 18:04 新浪外盘快照）</span><span class="q-name">纽约黄金</span></div><div class="q-val">3615.211 美元/盎司</div><div class="q-chg down">亚市早盘一度跌 0.50%</div><div class="q-sub">昨收 3646.70、日内 3597.50–3659.90；强美元压制，金价或创近 13 年最大年跌幅。https://hq.sinajs.cn/list=hf_GC,hf_SI,hf_CL,hf_OIL,USDCNY,fx_susdcnh,btc_btcbtcdollar</div></div><div class="tile"><div class="q-head"><span class="q-tag">商品（12/28 18:04 新浪外盘快照）</span><span class="q-name">纽约白银</span></div><div class="q-val">41.977 美元/盎司</div><div class="q-chg down">日内一度跌超 1%</div><div class="q-sub">昨收 42.753、日内 41.670–43.240。https://hq.sinajs.cn/list=hf_GC,hf_SI,hf_CL,hf_OIL,USDCNY,fx_susdcnh,btc_btcbtcdollar</div></div><div class="tile"><div class="q-head"><span class="q-tag">商品（12/28 18:04 新浪外盘快照）</span><span class="q-name">WTI / 布伦特原油</span></div><div class="q-val">81.215 / 88.581 美元/桶</div><div class="q-chg up">WTI 较昨收 80.930 微升</div><div class="q-sub">12/24 结算 WTI 80.93、布伦特 90.80；假期霍尔木兹与沙特地缘溢价升温。https://hq.sinajs.cn/list=hf_GC,hf_SI,hf_CL,hf_OIL,USDCNY,fx_susdcnh,btc_btcbtcdollar</div></div></div></section><section class="sec"><div class="sec-head"><span class="emoji">💱</span><h2>汇率 &amp; 债券</h2></div><div class="tiles"><div class="tile"><div class="q-head"><span class="q-tag">外汇（12/28 18:03 新浪快照）</span><span class="q-name">美元兑人民币 / 离岸人民币</span></div><div class="q-val">6.6831 / 6.6854</div><div class="q-chg flat">离岸升破 6.68 后窄幅波动</div><div class="q-sub">10 年期美债收益率上周四报约 5.03%、全周升约 5bp。https://hq.sinajs.cn/list=hf_GC,hf_SI,hf_CL,hf_OIL,USDCNY,fx_susdcnh,btc_btcbtcdollar</div></div><div class="tile"><div class="q-head"><span class="q-tag">债市（12/28 收盘）</span><span class="q-name">10 年期国债收益率</span></div><div class="q-val">下行 1BP</div><div class="q-chg up">期货走强带动</div><div class="q-sub">央行关注非理性交易；本周美国财政部拍卖 1830 亿美元国债、12/31 公布美联储纪要。https://www.cls.cn/</div></div></div></section><section class="sec"><div class="sec-head"><span class="emoji">₿</span><h2>加密货币</h2></div><div class="tiles"><div class="tile"><div class="q-head"><span class="q-tag">加密（12/28 18:03 新浪快照）</span><span class="q-name">比特币（BTC/USD）</span></div><div class="q-val">49282.20 美元</div><div class="q-chg up">逼近 5 万美元关口</div><div class="q-sub">日内 47676.34–49442.39，昨收 48309.34。https://hq.sinajs.cn/list=hf_GC,hf_SI,hf_CL,hf_OIL,USDCNY,fx_susdcnh,btc_btcbtcdollar</div></div></div></section><section class="sec"><div class="sec-head"><span class="emoji">📰</span><h2>今日重大财经事件</h2></div><article class="event"><h3 class="ev-title"><a href="https://caifuhao.eastmoney.com/news/20261228171043122672110" target="_blank" rel="noopener">12/28 A股缩量涨跌互现，成交 1.14 万亿刷新 1 年半地量</a></h3><p class="ev-sum">沪指 3553.67/-0.11%、创业板 +0.23%、科创50 -1.83%；约 2030 涨、3355 跌，53 涨停、60 跌停，连板高度仅 3 板。</p><p class="ev-why"><span class="lbl">影响/解读</span>节后资金入场意愿偏弱，券商称处于「政策托底、情绪磨底」阶段，ETF 资金托底指数。</p><div class="ev-foot"><a class="src" href="https://caifuhao.eastmoney.com/news/20261228171043122672110" target="_blank" rel="noopener">东方财富财富号 ↗</a></div></article><article class="event"><h3 class="ev-title"><a href="https://caifuhao.eastmoney.com/news/20261228171043122672110" target="_blank" rel="noopener">算力硬件逆势反弹：光纤/PCB 领涨，前 11 月光纤制造利润增 6.6 倍</a></h3><p class="ev-sum">光纤概念主力净流入 26.66 亿、通信技术 +24.13 亿，长进光子 20cm 涨停；统计局数据显示前 11 月计算机通信电子设备制造业利润同比增 1.0 倍。</p><p class="ev-why"><span class="lbl">影响/解读</span>「弃软从硬」高低切换，算力驱动的光纤光缆景气度获盈利数据验证。</p><div class="ev-foot"><a class="src" href="https://caifuhao.eastmoney.com/news/20261228171043122672110" target="_blank" rel="noopener">财联社 / 东方财富 ↗</a></div></article><article class="event"><h3 class="ev-title"><a href="https://www.cls.cn/detail/2574435" target="_blank" rel="noopener">港股 12/28 集体收跌，恒指 -1.38%、恒科 -3.48%</a></h3><p class="ev-sum">恒指 22383.55、年内累计跌近 13%；智谱跌近 20%，海运港口和基建股逆势走强，泡泡玛特斥资 3880 万港元回购。</p><p class="ev-why"><span class="lbl">影响/解读</span>强美元与科技估值压力延续，2027 年盈利变化被视为港股关键。</p><div class="ev-foot"><a class="src" href="https://www.cls.cn/detail/2574435" target="_blank" rel="noopener">财联社 ↗</a></div></article><article class="event"><h3 class="ev-title"><a href="https://www.cls.cn/detail/2574394" target="_blank" rel="noopener">特朗普称不签署《2026 出口管制现代化法案》，外交部回应</a></h3><p class="ev-sum">特朗普 12/27 在「真实社交」称不会签署该法案、认为毫无必要且严重损害美中关系，但允许立法继续推进；外交部 12/28 敦促美方停止将经贸和科技问题政治化、武器化，不得推动法案落地，否则中方必将坚决反制。</p><p class="ev-why"><span class="lbl">影响/解读</span>法案走向反复仍为跨年半导体与 AI 算力供应链核心变量，国产替代逻辑强化。</p><div class="ev-foot"><a class="src" href="https://www.cls.cn/detail/2574394" target="_blank" rel="noopener">财联社 / 北京日报 ↗</a></div></article><article class="event"><h3 class="ev-title"><a href="https://www.cls.cn/" target="_blank" rel="noopener">天赐材料与宁德时代签采购协议，预计供应电解液 225 万吨</a></h3><p class="ev-sum">12/28 18:00 财联社电报；同日中国电建联合体中标 76.61 亿元成都轨道交通项目，宇树全开源 Dex5-S 转笔与视觉遥操技能。</p><p class="ev-why"><span class="lbl">影响/解读</span>锂电与机器人产业链订单/开源催化密集，支撑相关板块活跃。</p><div class="ev-foot"><a class="src" href="https://www.cls.cn/" target="_blank" rel="noopener">财联社 ↗</a></div></article><article class="event"><h3 class="ev-title"><a href="https://www.cls.cn/" target="_blank" rel="noopener">12/29 起对部分腿式机器人相关物项实施出口管制</a></h3><p class="ev-sum">商务部、海关总署公告 2026 年第 63 号，自 12/29 起正式实施；同期 2027/1/1 起我国调整部分商品关税税率税目。</p><p class="ev-why"><span class="lbl">影响/解读</span>机器人与高端制造纳入出口管理，跨境合规要求上升。</p><div class="ev-foot"><a class="src" href="https://www.cls.cn/" target="_blank" rel="noopener">财联社 ↗</a></div></article><article class="event"><h3 class="ev-title"><a href="https://www.cls.cn/detail/2574202" target="_blank" rel="noopener">AI 黑客攻击银企直联，网安板块持续站上风口</a></h3><p class="ev-sum">超 50 家第三方支付机构端口被卷入，个别企业账户被盗划数百万元；中信证券称 2027 年信息安全景气度有望持续上行。</p><p class="ev-why"><span class="lbl">影响/解读</span>AI 攻击升级为资金盗划，推动财资系统与接口安全改造需求集中释放。</p><div class="ev-foot"><a class="src" href="https://www.cls.cn/detail/2574202" target="_blank" rel="noopener">财联社 ↗</a></div></article><article class="event"><h3 class="ev-title"><a href="https://caifuhao.eastmoney.com/news/20261228071311228619660" target="_blank" rel="noopener">本周关注 12/31 美联储会议纪要与 1830 亿美元美债拍卖</a></h3><p class="ev-sum">高盛称美股反弹受通胀制约、债券对冲价值上升；10 年期美债收益率报约 5.03%，市场计入美联储进一步加息预期。</p><p class="ev-why"><span class="lbl">影响/解读</span>利率方向验证将主导跨年后全球资产定价。</p><div class="ev-foot"><a class="src" href="https://caifuhao.eastmoney.com/news/20261228071311228619660" target="_blank" rel="noopener">财联社 / 东方财富 ↗</a></div></article></section>
+  <footer>红涨绿跌 · 数据以各来源披露为准，仅供参考，不构成投资建议<br>由 Claude 汇总 · 每条均附原始来源</footer>
 </div>
 </body>
 </html></script>
